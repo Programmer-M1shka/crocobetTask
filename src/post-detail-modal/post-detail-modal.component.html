@@ -1,0 +1,15 @@
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>პოსტის დეტალები</h2>
+      <button class="close-button" (click)="onClose()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.body }}</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-close" (click)="onClose()">დახურვა</button>
+    </div>
+  </div>
+</div>

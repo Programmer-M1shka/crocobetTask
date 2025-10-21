@@ -1,0 +1,164 @@
+.posts-container {
+  display: flex;
+  max-width: 50%;
+  margin: 0 auto;
+  padding: 20px;
+  flex-direction: column;
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #7f8c8d;
+  font-size: 18px;
+}
+
+.search-container {
+  margin-bottom: 20px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 16px;
+  border: 2px solid #ecf0f1;
+  border-radius: 5px;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.posts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.posts-table thead {
+  background-color: #34495e;
+  color: white;
+}
+
+.posts-table th,
+.posts-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.posts-table th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.posts-table tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+.posts-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.posts-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.btn-details {
+  background-color: #9b59b6;
+  color: white;
+}
+
+.btn-details:hover {
+  background-color: #8e44ad;
+  transform: translateY(-2px);
+
+}
+
+.btn-details:active {
+  transform: translateY(0);
+}
+
+
+@media (max-width: 1024px) {
+  .posts-container {
+    max-width: 80%;
+  }
+}
+
+@media (max-width: 768px) {
+  .posts-container {
+    max-width: 80%;
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 24px;
+  }
+  
+  .search-input {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  
+  .posts-table {
+    font-size: 14px;
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .posts-table th,
+  .posts-table td {
+    padding: 10px 8px;
+  }
+  
+  .btn-details {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .posts-container {
+    padding: 10px;
+  }
+  
+  h1 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .posts-table {
+    font-size: 12px;
+  }
+  
+  .posts-table th,
+  .posts-table td {
+    padding: 8px 5px;
+  }
+  
+  .btn-details {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}

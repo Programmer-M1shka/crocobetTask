@@ -1,0 +1,49 @@
+<div class="users-container">
+  <h1>მომხმარებლები</h1>
+  
+  <div class="search-container">
+    <input 
+      type="text" 
+      [(ngModel)]="searchQuery" 
+      (input)="onSearch()"
+      placeholder="ძებნა სახელით, მომხმარებლის სახელით ან ელ-ფოსტით..."
+      class="search-input"
+    />
+  </div>
+
+  <div *ngIf="loading" class="loading">იტვირთება...</div>
+
+  <div *ngIf="!loading && filteredUsers.length === 0" class="no-results">
+    მომხმარებლები ვერ მოიძებნა
+  </div>
+
+  <table *ngIf="!loading && filteredUsers.length > 0" class="users-table">
+    <thead>
+      <tr>
+        <th>სახელი</th>
+        <th>გვარი</th>
+        <th>ტელეფონი</th>
+        <th>ელ-ფოსტა</th>
+        <th>კომპანია</th>
+        <th>მოქმედებები</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of filteredUsers">
+        <td>{{ user.name.split(' ')[0] }}</td>
+        <td>{{ user.name.split(' ').slice(1).join(' ') }}</td>
+        <td>{{ user.phone }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.company.name }}</td>
+        <td class="action-buttons">
+          <button (click)="viewPosts(user.id)" class="btn btn-posts">
+            პოსტები
+          </button>
+          <button (click)="viewTodos(user.id)" class="btn btn-todos">
+            TODO სია
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

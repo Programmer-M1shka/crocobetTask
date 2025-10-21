@@ -1,0 +1,31 @@
+<div class="posts-container">
+  <h1>პოსტები</h1>
+
+  <div *ngIf="loading" class="loading">იტვირთება...</div>
+
+  <table *ngIf="!loading && posts.length > 0" class="posts-table">
+    <thead>
+      <tr>
+        <th>მომხმარებლის სახელი</th>
+        <th>პოსტის სათაური</th>
+        <th>მოქმედებები</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let post of posts">
+        <td>{{ getUserName(post.userId) }}</td>
+        <td>{{ post.title }}</td>
+        <td>
+          <button (click)="viewDetails(post)" class="btn btn-details">
+            დეტალურად
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+<app-post-detail-modal 
+  *ngIf="showModal && selectedPost"
+  [post]="selectedPost"
+  (close)="closeModal()">
+</app-post-detail-modal>
+ 

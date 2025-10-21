@@ -1,0 +1,89 @@
+<div class="promotions-container">
+  <h1>აქციები</h1>
+  <div class="wheel-section">
+    <h2>ბორბალი</h2>
+    
+    <div class="wheel-container">
+      <div 
+        class="wheel" 
+        [style.transform]="'rotate(' + rotation + 'deg)'"
+        [class.spinning]="isSpinning"
+      >
+        <div class="sector" *ngFor="let num of [1,2,3,4,5,6,7,8,9,10]; let i = index"
+             [style.transform]="'rotate(' + (i * 36) + 'deg)'"
+             [attr.data-number]="num">
+          <span class="sector-number">{{ num }}</span>
+        </div>
+        <div class="wheel-center"></div>
+      </div>
+      <div class="wheel-pointer"></div>
+    </div>
+
+    <div class="wheel-controls">
+      <input 
+        type="number" 
+        [(ngModel)]="wheelNumber" 
+        min="1" 
+        max="10"
+        placeholder="შეიყვანეთ ნომერი (1-10)"
+        class="wheel-input"
+        [disabled]="isSpinning"
+      />
+      <button 
+        (click)="spinWheel()" 
+        class="btn btn-spin"
+        [disabled]="isSpinning"
+      >
+        დაატრიალე
+      </button>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <div class="leaderboard-section">
+    <h2>ლიდერბორდი</h2>
+
+    <div class="filter-buttons">
+      <button 
+        *ngFor="let filter of weekFilters"
+        (click)="filterLeaderboard(filter)"
+        [class.active]="isActiveFilter(filter)"
+        class="btn btn-filter"
+      >
+        {{ filter }}
+      </button>
+    </div>
+
+    <div class="leaderboard-table-wrapper">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>ადგილი</th>
+            <th>მომხმარებლის ID</th>
+            <th>მომხმარებლის სახელი</th>
+            <th>კვირა</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entry of filteredLeaderboard" 
+              [class.top-three]="entry.place <= 3">
+            <td class="place-column">
+              <span class="place-badge" 
+              [class.gold]="entry.place === 1"
+              [class.silver]="entry.place === 2"
+               [class.bronze]="entry.place === 3">
+                {{ entry.place }}
+              </span>
+            </td>
+            <td>{{ entry.customerId }}</td>
+            <td>{{ entry.loginName }}</td>
+            <td>{{ entry.week }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

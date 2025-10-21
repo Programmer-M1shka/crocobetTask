@@ -1,0 +1,177 @@
+.todo-list-container {
+  display: flex;
+  max-width: 50%;
+  margin: 0 auto;
+  padding: 20px;
+  flex-direction: column;
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.loading,
+.no-todos {
+  text-align: center;
+  padding: 40px;
+  color: #7f8c8d;
+  font-size: 18px;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.todo-item {
+  background-color: white;
+  padding: 15px 20px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+
+}
+
+.todo-item:hover {
+  transform: translateX(5px);
+
+}
+
+.todo-item.completed {
+  background-color: #d5f4e6;
+  border-left: 4px solid #27ae60;
+}
+
+.todo-status {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 24px;
+}
+
+.check-icon {
+  color: #27ae60;
+}
+
+.pending-icon {
+  color: #95a5a6;
+}
+
+.todo-title {
+  flex: 1;
+  color: #2c3e50;
+  font-size: 16px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.todo-item.completed .todo-title {
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.back-button-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.btn-back {
+  background-color: #95a5a6;
+  color: white;
+  font-weight: 500;
+}
+
+.btn-back:hover {
+  background-color: #7f8c8d;
+  transform: translateY(-2px);
+}
+
+.btn-back:active {
+  transform: translateY(0);
+}
+
+
+@media (max-width: 1024px) {
+  .todo-list-container {
+    max-width: 80%;
+  }
+}
+
+@media (max-width: 768px) {
+  .todo-list-container {
+    max-width: 80%;
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .todo-item {
+    padding: 12px 15px;
+    gap: 10px;
+  }
+  
+  .todo-status {
+    font-size: 18px;
+  }
+  
+  .todo-title {
+    font-size: 14px;
+  }
+
+  .btn-back {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .todo-list-container {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  .loading,
+  .no-todos {
+    padding: 30px;
+    font-size: 16px;
+  }
+
+  .todo-item {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .todo-status {
+    font-size: 16px;
+    min-width: 20px;
+  }
+
+  .todo-title {
+    font-size: 13px;
+  }
+
+  .btn-back {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}

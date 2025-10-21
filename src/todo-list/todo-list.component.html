@@ -1,0 +1,27 @@
+<div class="todo-list-container">
+  <h1 *ngIf="user">{{ user.name }}-ის TODO სია</h1>
+
+  <div *ngIf="loading" class="loading">იტვირთება...</div>
+
+  <div *ngIf="!loading && todos.length === 0" class="no-todos">
+    TODO სია ცარიელია
+  </div>
+
+  <ul class="todo-list" *ngIf="!loading && todos.length > 0">
+    <li 
+      *ngFor="let todo of todos" 
+      class="todo-item"
+      [class.completed]="todo.completed"
+    >
+      <span class="todo-status">
+        <span *ngIf="todo.completed" class="check-icon">✓</span>
+        <span *ngIf="!todo.completed" class="pending-icon">○</span>
+      </span>
+      <span class="todo-title">{{ todo.title }}</span>
+    </li>
+  </ul>
+
+  <div class="back-button-container">
+    <button routerLink="/users" class="btn btn-back">უკან დაბრუნება</button>
+  </div>
+</div>
